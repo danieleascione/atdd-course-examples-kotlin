@@ -1,8 +1,6 @@
 package com.cd.acceptance.dsl.utils
 
 import org.openqa.selenium.WebElement
-import java.util.function.IntConsumer
-import java.util.function.Supplier
 
 class PollWithTimeOut {
     private var duration: Long = 0
@@ -14,15 +12,15 @@ class PollWithTimeOut {
         return this
     }
 
-    fun until(supplier: Supplier<List<WebElement>>, consumer: IntConsumer) {
+    fun until(supplier: () -> List<WebElement>, consumer: (Int) -> Unit) {
         var found: List<WebElement>
         start = System.currentTimeMillis()
 
         do {
-            found = supplier.get()
+            found = supplier()
         } while (found.isEmpty() && !timedOut())
 
-        consumer.accept(found.size)
+        consumer(found.size)
     }
 
     private fun timedOut(): Boolean {
