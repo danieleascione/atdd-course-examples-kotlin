@@ -13,7 +13,5 @@ class StubExternalKYCCheck : ExternalKYCCheck {
         validUsers.remove(account)
     }
 
-    override fun verifyAccount(name: String): Boolean {
-        return validUsers.contains(name)
-    }
+    override fun verifyAccount(name: String): Boolean = name in validUsers
 }

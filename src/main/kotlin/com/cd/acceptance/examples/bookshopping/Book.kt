@@ -1,14 +1,8 @@
 package com.cd.acceptance.examples.bookshopping
 
-class Book(
-    private val title: String,
+data class Book(
+    val title: String,
     private val author: String
 ) {
-    fun isWrittenBy(author: String): Boolean {
-        return this.author.contains(author)
-    }
-
-    fun title(): String {
-        return title
-    }
+    fun isWrittenBy(author: String): Boolean = this.author.contains(author)
 }

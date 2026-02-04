@@ -5,18 +5,16 @@ import com.cd.acceptance.examples.bookshopping.BookShopDriver
 import com.cd.acceptance.examples.bookshopping.Card
 
 class BookShopDrivers : BookShopDriver {
-    private val drivers = mutableMapOf<String, BookShopDriver>()
-
-    init {
-        drivers["Amazon"] = AmazonBookShopDriver()
-        drivers["BookDepository"] = BookDepositoryBookShopDriver()
-        drivers["MyLocalBookStore"] = MyLocalBookStoreBookShopDriver()
-        drivers["default"] = MyLocalBookStoreBookShopDriver()
-    }
+    private val drivers = mapOf(
+        "Amazon" to AmazonBookShopDriver(),
+        "BookDepository" to BookDepositoryBookShopDriver(),
+        "MyLocalBookStore" to MyLocalBookStoreBookShopDriver(),
+        "default" to MyLocalBookStoreBookShopDriver()
+    )
 
     private fun driver(): BookShopDriver {
         val channels = ChannelFinder.listChannels()
-        return drivers[channels[0]]!!
+        return drivers.getValue(channels.first())
     }
 
     override fun searchForBook(title: String) {

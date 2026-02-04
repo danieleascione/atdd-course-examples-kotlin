@@ -22,27 +22,20 @@ class MyLocalBookStoreBookShopDriver : BookShopDriver {
     }
 
     override fun selectBook(author: String) {
-        for (book in booksByTitle) {
-            if (book.isWrittenBy(author)) {
-                selectedBook = book
-            }
-        }
+        selectedBook = booksByTitle.find { it.isWrittenBy(author) }
     }
 
     override fun addSelectedItemToShoppingBasket() {
-        store.addToBasket(selectedBook!!)
+        val book = requireNotNull(selectedBook) { "No book selected" }
+        store.addToBasket(book)
     }
 
     override fun assertListedInShoppingBasket(item: String) {
         val basket = store.listBasketItems()
 
-        for (book in basket) {
-            if (item == book.title()) {
-                return
-            }
+        if (basket.none { it.title == item }) {
+            Assert.fail("Item '$item' not found in shopping basket")
         }
-
-        Assert.fail(String.format("Item '%s' not found in shopping basket", item))
     }
 
     override fun checkOut(item: String, price: String, card: Card) {

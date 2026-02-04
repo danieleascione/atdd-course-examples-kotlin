@@ -34,21 +34,17 @@ class DummyAccountingSystemProtocolDriver(
 
     override fun confirmInvoiceSubmitted(userName: String, invoice: String) {
         val invoices = accountingSystem.listSubmittedInvoices()
-        for (item in invoices) {
-            if (item.user.name == userName && item.invoice.invoiceName == invoice) {
-                return
-            }
+        val found = invoices.any { it.user.name == userName && it.invoice.invoiceName == invoice }
+        if (!found) {
+            fail("Invoice '$invoice' does not exist!")
         }
-        fail("Invoice '$invoice' does not exist!")
     }
 
     override fun confirmPendingAuthorisations(userName: String, pendingItem: String) {
         try {
             val invoices = accountingSystem.listInvoicesPendingReview(userName)
-            for (item in invoices) {
-                if (item.invoice.invoiceName == pendingItem) {
-                    return
-                }
+            val found = invoices.any { it.invoice.invoiceName == pendingItem }
+            if (!found) {
                 fail("'$pendingItem' Is not pending review!")
             }
         } catch (e: UserAccessDeniedException) {

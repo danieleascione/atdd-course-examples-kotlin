@@ -1,9 +1,9 @@
 package com.cd.acceptance.examples.accounting
 
-class Invoice(
+data class Invoice(
     val invoiceName: String,
-    private val purchaseOrder: String?,
-    private val invoiceNumber: String?,
-    private val items: List<String>?,
-    private val total: String?
+    val purchaseOrder: String? = null,
+    val invoiceNumber: String? = null,
+    val items: List<String>? = null,
+    val total: String? = null
 )

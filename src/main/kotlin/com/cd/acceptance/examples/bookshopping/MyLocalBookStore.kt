@@ -8,9 +8,8 @@ class MyLocalBookStore {
         allBooks.add(book)
     }
 
-    fun findBooksByTitle(title: String): List<Book> {
-        return allBooks.filter { it.title().contains(title) }
-    }
+    fun findBooksByTitle(title: String): List<Book> =
+        allBooks.filter { it.title.contains(title) }
 
     fun addToBasket(selectedBook: Book) {
         shoppingBasket.add(selectedBook)
